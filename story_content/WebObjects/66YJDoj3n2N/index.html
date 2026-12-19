@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCloud · 07 Training complete</title>
+<style>:root{color-scheme:light;--blue:#0066cc;--grey:#626269;--ink:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);font-synthesis:weight style}
+*{box-sizing:border-box}
+[hidden],#printArea{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#f9f9fa;display:grid;place-items:center;overflow:auto}
+main{width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;isolation:isolate;background:radial-gradient(ellipse at 40% 32%,#fff 5%,#fdfdfd 62%,#f6f6f8);font-size:1.3vw}
+button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;gap:.57cqw;align-items:center;justify-content:center;letter-spacing:-.015em;border:none;padding:0;background:none;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:max(.21cqw,2px) solid #3087eb;outline-offset:4px}
+button:disabled{cursor:default;opacity:.5}
+a{color:var(--blue);text-underline-offset:3px}
+svg:not(.logomark):not(.artwork){fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;width:1.56cqw;height:1.56cqw;flex:none}
+header,footer{position:absolute;left:4.8%;right:4.8%;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.018em;font-size:1.23cqw}
+header{top:2.15cqw}
+.identity,.course,.subtle,.pass,.module,.score,.total,.actions,.enlargeLabel,.bar,.bottom,.scoreline{display:flex;align-items:center}
+.logomark{width:2.08cqw;height:2.08cqw}
+.identity strong{margin-left:.55cqw;font-size:1.62cqw;letter-spacing:-.05em;font-weight:620}
+.course{margin-left:1.39cqw;padding-left:1.35cqw;border-left:1px solid #d4d4d7;color:var(--grey);font-size:1.21cqw}
+.subtle,#review,.enlargeLabel{color:var(--blue);font-weight:450;font-size:1.24cqw;min-height:3cqw}
+.subtle:hover,#review:hover,.showcase button:hover .enlargeLabel{text-decoration:underline;text-underline-offset:.21em}
+#dashboard{position:absolute;left:5.5%;right:5.9%;top:12%;bottom:12%;display:grid;grid-template-columns:54.7% 37.6%;justify-content:space-between;align-items:center}
+.showcase{width:100%;padding-top:1.65cqw}
+#enlarge{display:flex;flex-direction:column;width:100%;gap:.93cqw;letter-spacing:normal}
+#paper,#documentView{display:block;width:100%;aspect-ratio:792/612;background:white;overflow:hidden;border-radius:.28cqw}
+#paper{box-shadow:0 0 0 1px #1727510c,0 .27cqw .61cqw #18356809,0 1.3cqw 3cqw #1f456014,0 2.7cqw 5.4cqw -3.1cqw #1a366526;transition:transform .32s ease}
+#paper svg,#documentView svg,#printArea svg{display:block;width:100%;height:auto}
+#enlarge:hover #paper{transform:translateY(-.18cqw)}
+.enlargeLabel{font-size:1.08cqw;color:#555e6b;gap:.45cqw}
+.enlargeLabel svg:not(.artwork){width:1.25cqw;height:1.25cqw}
+#panel{position:relative;align-self:center;letter-spacing:-.014em;animation:appear .46s ease-out both;margin-top:-1.8cqw}
+.showcase{animation:reveal .66s cubic-bezier(.21,.76,.23,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(.62cqw)}}
+@keyframes reveal{from{opacity:0;transform:translateY(1.6cqw) scale(.978)}}
+.pass{color:#117246;font-size:1.24cqw;gap:.5cqw;font-weight:530}
+.pass svg:not(.artwork){width:1.59cqw;height:1.59cqw}
+h1,h2,p{margin:0}
+h1{margin-top:1.02cqw;font-size:3.56cqw;font-weight:590;line-height:1.09;letter-spacing:-.055em}
+.score{justify-content:space-between;margin-top:1.42cqw;line-height:1.3;border-bottom:1px solid #dedfe3;padding-bottom:1.6cqw}
+.total{align-items:baseline;gap:.47cqw;letter-spacing:-.025em;font-size:1.4cqw;color:#66666c}
+.total strong{font-weight:565;color:#1d1d1f;font-size:2.17cqw;letter-spacing:-.05em}
+#review{gap:.14cqw}
+#review svg:not(.artwork){width:1.22cqw;height:1.22cqw}
+form{margin-top:1.86cqw}
+label{font-weight:530;display:block;font-size:1.31cqw}
+input{background:white;display:block;font-size:1.43cqw;letter-spacing:-.018em;width:100%;height:4cqw;border:1px solid #aaaeb5;border-radius:.87cqw;margin:.71cqw 0 .62cqw;padding:0 1.12cqw;box-shadow:0 .08cqw .2cqw #14274f05}
+input::placeholder{color:#757980}
+input:focus{outline:.22cqw solid #0071e33b;border-color:#0071e3}
+input[aria-invalid=true]{border-color:#ae3329}
+#hint,.feedback,#dialogMsg{font-size:1.131cqw;color:var(--grey);line-height:1.43}
+#hint.error,#dialogMsg.error{color:#a92b1f}
+.actions{gap:2.15cqw;margin-top:2.03cqw}
+.primary{border-radius:4cqw;background:#0071e3;color:white;font-size:1.29cqw;line-height:1.2;min-height:3.88cqw;padding:.65cqw 1.83cqw;font-weight:490}
+.primary:hover{background:#0065ce}
+.primary:active{transform:scale(.99)}
+.feedback{position:absolute;top:calc(100% + .9cqw);width:100%}
+footer{bottom:3.1%;height:3.6cqw;color:var(--grey)}
+#progress{width:14.4cqw;font-weight:490;color:var(--ink)}
+.ticks{display:flex;gap:.3cqw;margin-top:.6cqw}
+.ticks i{height:max(2px,.31cqw);background:#2675d5;flex:1;border-radius:4px}
+.module{font-size:1.15cqw}
+.module span{color:#343437;margin-right:1.2cqw;padding-right:1.2cqw;border-right:1px solid #d4d4d7}
+#loading{position:absolute;inset:21% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#waitText{max-width:44cqw;margin:1.25cqw 0 2cqw;color:var(--grey);font-size:1.43cqw;line-height:1.42}
+dialog{padding:0;width:min(94vw,101vh);color:var(--ink);border:0;border-radius:1.4cqw;background:#f6f7f9;box-shadow:0 2cqw 9cqw #0a173a39;max-height:96vh;max-height:96dvh;overflow:auto}
+dialog::backdrop{background:#0c162d52;backdrop-filter:blur(6px)}
+dialog[open]{display:flex;flex-direction:column;animation:appear .2s ease-out}
+.bar,.bottom{justify-content:space-between;flex:none;padding:1cqw 1.6cqw;gap:1.72cqw}
+.bar h2{font-size:1.52cqw;letter-spacing:-.032em;font-weight:570}
+#dismiss{height:2.56cqw;width:2.56cqw;background:#e6e7eb;border-radius:50%;color:#434449}
+.inside{overflow:auto;overscroll-behavior:contain;padding:0 1.6cqw}
+.bottom{justify-content:flex-end}
+.bottom .primary{min-height:3.44cqw;font-size:1.23cqw;padding:0 1.55cqw}
+#documentView{border:1px solid #e2e3ea}
+#dialogMsg{margin-top:.68cqw}
+dialog.results{width:44cqw;background:white;padding:.75cqw}
+.scoreline{justify-content:space-between;padding:.2cqw 0 1.1cqw;font-size:1.41cqw;color:var(--grey)}
+.scoreline strong{font-size:3.3cqw;letter-spacing:-.055em;color:var(--ink);font-weight:580}
+#outcome{color:#117246;font-size:1.23cqw;font-weight:530}
+.metric{border-top:1px solid #dedfe3;padding:1.13cqw 0}
+.metric div{display:flex;justify-content:space-between;gap:1.2cqw;font-size:1.32cqw;letter-spacing:-.025em}
+.metric b{font-weight:550}
+.metric p,#history,#criteria{color:var(--grey);font-size:1.17cqw;line-height:1.38;margin-top:.43cqw}
+#criteria{border-top:1px solid #dedfe3;padding-top:.98cqw}
+#history{color:#31343a;margin:0 0 .95cqw}
+@media(max-width:990px){
+ .course,.subtle,.pass,#review,#progress,.primary,label,.bottom .primary,.metric div{font-size:1.47cqw}
+ .enlargeLabel,.module,#hint,.feedback,.metric p,#history,#criteria{font-size:1.31cqw}
+ input{font-size:1.57cqw;height:4.3cqw}
+ .identity strong,.bar h2{font-size:1.86cqw}
+ dialog.results{width:49cqw}
+}
+@media(max-aspect-ratio:6/5){
+ body{display:block}
+ main{width:100%;aspect-ratio:auto;min-height:100dvh;padding:0 max(5.5vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+ header,footer,#dashboard,#loading{position:static;width:100%}
+ header{padding-top:19px}
+ .logomark{height:24px;width:24px}
+ .identity strong{font-size:18px;margin-left:6px}
+ .course,.module{display:none}
+ #dashboard{display:flex;flex-direction:column;margin:auto;max-width:520px;gap:20px}
+ #panel{width:100%;margin:0;padding-bottom:14px}
+ .showcase{padding-top:0}
+ .subtle,.primary,#review,label,.pass,.bottom .primary{font-size:15px;gap:6px;min-height:36px}
+ .subtle#reference{font-size:14px}
+ svg:not(.logomark):not(.artwork),.pass svg:not(.artwork){width:19px;height:19px}
+ .enlargeLabel svg:not(.artwork),#review svg:not(.artwork){width:16px;height:16px}
+ .enlargeLabel{font-size:13px;gap:5px;min-height:30px}
+ h1{font-size:clamp(29px,7vw,40px);margin-top:8px}
+ .score{margin:8px 0 0;padding:0 0 11px}
+ .total,.scoreline{font-size:16px;gap:5px}
+ .total strong,.scoreline strong{font-size:25px}
+ form{margin-top:18px}
+ input{font-size:16px;border-radius:10px;height:48px;padding:0 13px;margin:8px 0}
+ #hint,.feedback,#dialogMsg,.metric p,#history,#criteria{font-size:14px}
+ .feedback{top:100%}
+ .actions{gap:26px;margin-top:18px}
+ .primary,.bottom .primary{min-height:44px;padding:0 18px;border-radius:30px}
+ footer{padding:4px 0 22px;height:auto}
+ #progress{width:147px;font-size:13px}
+ .ticks{gap:4px;margin-top:6px}
+ .ticks i{height:3px}
+ #loading{margin:auto;gap:14px}
+ #waitText{font-size:16px;max-width:440px}
+ dialog,dialog.results{width:96vw;max-width:590px;border-radius:18px;padding:0}
+ .bar,.bottom{padding:13px;gap:16px}
+ .bar h2{font-size:18px}
+ #dismiss{height:32px;width:32px}
+ .inside{padding:0 13px}
+ #outcome,.metric div{font-size:15px}
+ .metric{padding:13px 0}
+ .metric p,#criteria{margin-top:6px}
+ #criteria{padding-top:12px}
+ .scoreline{padding:5px 0 10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@page{size:letter landscape;margin:0}
+@media print{body{display:block;background:white;margin:0;padding:0;min-height:0}body>svg,main,dialog[open]{display:none!important}#printArea{display:block!important;width:100%;line-height:0;break-inside:avoid}#printArea svg{width:100%;max-height:100vh}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12.5m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3v-7c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v7h-3"/><path d="M6 14h12v7H6zm11.5-3h.5"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9.7 4 5 3.7 2 4.6V19c3.1-1.1 7.9-.8 10 1 2-1.8 6.9-2.1 10-1V4.6C19 3.7 14.3 4 12 6Zm0 0v14"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.7 12 3 3 5.8-6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</defs></svg>
+<main id="frame">
+<header>
+ <div class="identity"><svg class="logomark" aria-hidden="true" viewBox="0 0 34 34"><path fill="#07389a" d="M1 22 17 30 33 22V25L17 33 1 25Z"/><path fill="#145edc" d="M1 15 17 23 33 15V19L17 27 1 19Z"/><path fill="#247dff" d="M1 9 17 1 33 9 17 17Z"/><path fill="#6ab7ff" d="M1 9 17 1 33 9 17 10Z"/></svg><strong>NovaCloud</strong><span class="course">Technician onboarding</span></div>
+ <button class="subtle" id="reference" hidden><svg><use href="#book"/></svg>Quick reference</button>
+</header>
+<section id="loading" role="status">
+ <h1 id="waitTitle">Checking your results…</h1>
+ <p id="waitText">Your certificate will be available after you pass the assessment.</p>
+ <button id="check" class="primary" hidden>Check again</button>
+</section>
+<section id="dashboard" hidden aria-labelledby="headline">
+ <div class="showcase">
+  <button id="enlarge" aria-label="View certificate at full size" aria-haspopup="dialog">
+    <span id="paper"></span>
+    <span class="enlargeLabel"><svg><use href="#expand"/></svg>View full size</span>
+  </button>
+ </div>
+ <div id="panel">
+  <div class="pass"><svg><use href="#ok"/></svg><span id="passText">Assessment passed</span></div>
+  <h1 id="headline">Training complete.</h1>
+  <div class="score"><span class="total"><strong id="points"></strong><span> / 100</span></span><button id="review" aria-haspopup="dialog">View results<svg><use href="#chevron"/></svg></button></div>
+  <form id="form" novalidate>
+   <label for="recipient">Name on certificate</label>
+   <input id="recipient" type="text" dir="auto" placeholder="Enter your full name" required maxlength="96" autocomplete="name" spellcheck="false" aria-describedby="hint">
+   <div id="hint" aria-live="polite">Check the spelling before you download.</div>
+   <div class="actions"><button id="save" class="primary" type="submit"><svg><use href="#download"/></svg>Download PDF</button><button type="button" id="printCert" class="subtle"><svg><use href="#print"/></svg>Print</button></div>
+  </form>
+  <div class="feedback" role="status"><span id="message"></span> <a id="openPdf" target="_blank" rel="noopener" hidden>Open PDF</a></div>
+ </div>
+</section>
+<footer id="footer" hidden>
+ <div id="progress">7 of 7 complete<div aria-hidden="true" class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="module"><span>Module 01</span>Server Hardware Orientation &amp; Inspection</div>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="bar"><h2 id="modalTitle"></h2><button aria-label="Close" id="dismiss"><svg><use href="#close"/></svg></button></div>
+ <div class="inside">
+  <section id="details" hidden>
+    <div class="scoreline"><div><strong id="breakTotal"></strong><span> / 100</span></div><span id="outcome">Passed</span></div>
+    <div id="categories"></div>
+    <p id="history" hidden></p>
+    <p id="criteria">Passing requires at least 80 points and full credit for both fault recognition and inspection reporting.</p>
+  </section>
+  <div id="documentView" hidden></div>
+  <p id="dialogMsg" role="status" hidden></p>
+ </div>
+ <div class="bottom"><button id="modalPrint" class="subtle"><svg><use href="#print"/></svg>Print</button><button id="modalSave" class="primary"><svg><use href="#download"/></svg>Download PDF</button><button id="return" class="primary" hidden>Back to certificate</button></div>
+</dialog>
+</main>
+<div id="printArea" aria-hidden="true"></div>
+<script>
+'use strict';
+const ink='#102340',blue='#095bd5',muted='#475c77',rule='#cddaea'
+const pi=Math.PI, tau=2*pi
+const fmt=x=>String(Math.round(x*100)/100)
+const dot=(x,y)=>fmt(x)+' '+fmt(y)
+function circle(x,y,r){
+ const k=.552285*r
+ return 'M'+dot(x+r,y)+'C'+dot(x+r,y+k)+' '+dot(x+k,y+r)+' '+dot(x,y+r)+'C'+dot(x-k,y+r)+' '+dot(x-r,y+k)+' '+dot(x-r,y)+'C'+dot(x-r,y-k)+' '+dot(x-k,y-r)+' '+dot(x,y-r)+'C'+dot(x+k,y-r)+' '+dot(x+r,y-k)+' '+dot(x+r,y)+'Z'
+}
+function blend(a,b,t){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')}
+const esc=s=>s.replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))
+const fontCSS=['Arial,Helvetica,sans-serif','Arial,Helvetica,sans-serif','"Times New Roman",Times,serif','"Times New Roman",Times,serif']
+function sheet(w,h){
+ const ops=[]
+ const path=(d,f='',s='',z=1)=>ops.push({d,f,s,z})
+ const rect=(x,y,b,a,f,s='',z=1)=>path('M'+dot(x,y)+'L'+dot(x+b,y)+'L'+dot(x+b,y+a)+'L'+dot(x,y+a)+'Z',f,s,z)
+ const line=(x,y,X,Y,s,z=1)=>path('M'+dot(x,y)+'L'+dot(X,Y),'',s,z)
+ const disc=(x,y,r,f,s='',z=1)=>path(circle(x,y,r),f,s,z)
+ const txt=(v,x,y,z,font=0,f=ink,ls=0,rot=0,name=false)=>ops.push({v,x,y,z,font,f,ls,rot,name})
+ return {ops,w,h,path,rect,line,disc,txt}
+}
+function logo(g,x,y,k){
+ const pp=(a,b)=>dot(x+k*a,y+k*b)
+ for(let j=2;j>=0;j--){
+  const d=j*6.5
+  g.path('M'+pp(0,8+d)+'L'+pp(15,d)+'L'+pp(30,8+d)+'L'+pp(15,16+d)+'Z',['#247dff','#0f5edd','#07389a'][j],'#ffffff',k*1.3)
+ }
+ g.path('M'+pp(0,8)+'L'+pp(15,0)+'L'+pp(30,8)+'L'+pp(15,9)+'Z','#6ab7ff')
+}
+function brand(g,x,y,k){
+ logo(g,x,y,1.1*k)
+ g.txt('NovaCloud',x+39*k,y+23.4*k,22.5*k,1,ink,-.88*k)
+}
+function makeSeal(g,x,y,r){
+ const p=(a,b)=>dot(x+Math.sin(a)*b*r,y-Math.cos(a)*b*r)
+ function orbit(n,rad,depth,ph=0){
+  let d=''
+  for(let i=0;i<=n;i++){let a=i/n*tau;d+=(i?'L':'M')+p(a,rad+depth*Math.cos(40*a+ph))}
+  return d+'Z'
+ }
+ g.path(orbit(480,.969,.031),'#0947ac')
+ for(let j=0;j<6;j++)g.path(orbit(480,.957-j*.019,.026),'',j%2?'#addaff':'#ffffff',.4)
+ g.disc(x,y,r*.826,'#0858c8','#e0f1ff',1.35)
+ g.disc(x,y,r*.773,'#0a50ba','#2b84e8',.78)
+ // Fine interlaced rosette inside the rim.
+ for(let i=0;i<12;i++){
+  let d=''
+  for(let j=0;j<=240;j++){
+   let a=tau*j/240
+   d+=(j?'L':'M')+p(a,.455+.074*Math.sin(13*a+i*pi/6))
+  }
+  g.path(d+'Z','','#a1ddff',.33)
+ }
+ const arc=(s,start,end,rad,flip)=>{
+  for(let i=0;i<s.length;i++){
+   const a=start+(end-start)*i/(s.length-1),rot=a+(flip?pi:0),z=r*.117
+   g.txt(s[i], x+Math.sin(a)*rad*r-z*.35*Math.cos(rot), y-Math.cos(a)*rad*r-z*.35*Math.sin(rot),z,1,'#ffffff',0,rot*180/pi)
+  }
+ }
+ arc('NOVACLOUD',-1.002,1.002,.61,false)
+ arc('COMPLETED',pi+1.01,pi-1.01,.692,true)
+ for(let j of [-1,1])g.disc(x+j*.664*r,y,.029*r,'#cdeaff')
+ g.disc(x,y,.334*r,'#0755c6','#b3d9fd',.75)
+ g.path('M'+dot(x-r*.164,y)+'L'+dot(x-r*.054,y+r*.11)+'L'+dot(x+r*.174,y-r*.128),'','#ffffff',r*.063)
+}
+function artwork(g){
+ g.rect(0,0,792,612,'#ffffff')
+ // A bank of engraved contours follows a common pair of tangents.
+ g.path('M495 -5C706 68 541 159 787 332L805 334L805 -6Z','#eff7ff')
+ for(let i=0;i<125;i++){
+  let t=i/124,u=1-t
+  let d='M'+dot(467+t*390,-6)+'C'+dot(680+t*256,31+t*103)+' '+dot(536+t*300,175+t*72)+' '+dot(688+129*t,265+140*t)+'C'+dot(840-42*t,355+208*t)+' '+dot(924,386)+' '+dot(965,445)
+  g.path(d,'',blend('#cae5ff','#155cd8',Math.pow(Math.sin(t*pi),2)*.9),.59+.58*t)
+ }
+ for(let i=0;i<=93;i++){
+  let t=i/93
+  const d='M'+dot(730+t*112,-8)+'C'+dot(734-125*t,82+133*t)+' '+dot(563+t*90,97+108*t)+' '+dot(645+t*81,180+154*t)+'C'+dot(727+72*t,263+200*t)+' '+dot(792,174+107*t)+' '+dot(818,305+t*98)
+  g.path(d,'',blend('#88d1fb','#256fee',Math.sin(pi*t)*.97),.44)
+ }
+ for(let i=0;i<=149;i++){
+  const t=i/149
+  const d='M'+dot(797,142+t*326)+'C'+dot(675+112*t,221+322*t)+' '+dot(867-78*t,409+173*t)+' '+dot(650-118*t,506+t*114)+'C'+dot(433-158*t,603+55*t)+' '+dot(462,522+76*t)+' '+dot(315-204*t,618)
+  g.path(d,'',blend('#bee9ff','#1652ce',Math.pow(Math.sin(pi*t),1.3)),.56+.33*t)
+ }
+ for(let i=0;i<=123;i++){
+  const t=i/123
+  const d='M'+dot(812,368+239*t)+'C'+dot(717-50*t,347+228*t)+' '+dot(700+27*t,470+156*t)+' '+dot(620-296*t,619)
+  g.path(d,'',blend('#90e3fd','#0048b7',Math.sin(pi*t*.86)),.72)
+ }
+ for(let i=0;i<=60;i++){
+  const t=i/60
+  g.path('M'+dot(799,483+t*127)+'C'+dot(680,589+t*70)+' '+dot(529,491+77*t)+' '+dot(303-215*t,615),'',blend('#8abadf','#deecfe',t),.46)
+ }
+ brand(g,54,47,1)
+ g.txt('Certificate of Completion',54,164,44.5,2,ink,-1.35)
+ g.txt('PRESENTED TO',56,222,10.5,1,blue,2)
+ g.line(56,314,530,314,rule,.85)
+ g.txt('for completing the training simulation',56,354,16,0,muted,-.13)
+ g.txt('Server Hardware Orientation & Inspection',55,389,21,1,ink,-.54)
+ g.txt('Data Center Technician Onboarding   /   Module 01',56,420,14.2,0,muted,-.05)
+ g.line(56,474,81,474,blue,2.2)
+ g.txt('ISSUED ON',56,507,10,1,muted,1.4)
+ makeSeal(g,643,447,84)
+}
+let cachedArt
+function certificate(name,issued,sample,size){
+ if(!cachedArt){cachedArt=sheet(792,612);artwork(cachedArt)}
+ const g=sheet(792,612)
+ for(const op of cachedArt.ops)g.ops.push(op)
+ g.txt(name||'Your name',54,289,size,3,name?ink:'#8699b3',0,0,true)
+ g.txt(issued,56,532,16,0,ink)
+ if(sample){g.line(245,495,245,534,rule,.8);g.txt('SAMPLE',267,522,11,1,muted,1.5)}
+ return g
+}
+function svg(g){
+ let src='<svg xmlns="http://www.w3.org/2000/svg" class="artwork" stroke="none" width="'+g.w+'" height="'+g.h+'" viewBox="0 0 '+g.w+' '+g.h+'" aria-hidden="true">'
+ for(const o of g.ops){
+  if(o.d)src+='<path d="'+o.d+'" fill="'+(o.f||'none')+'" stroke="'+(o.s||'none')+'" stroke-width="'+o.z+'" stroke-linejoin="round" stroke-linecap="round"/>'
+  else src+='<text stroke="none" '+(o.name?'class="recipient" ':'')+'transform="translate('+o.x+' '+o.y+') rotate('+o.rot+')" font-family="'+esc(fontCSS[o.font])+'" font-size="'+o.z+'" font-weight="'+(o.font===1?700:400)+'" font-style="'+(o.font===3?'italic':'normal')+'" fill="'+o.f+'" letter-spacing="'+o.ls+'" xml:space="preserve">'+esc(o.v)+'</text>'
+ }
+ return src+'</svg>'
+}
+
+function guide(){
+ const g=sheet(792,612),{rect,txt,line,disc}=g
+ rect(0,0,792,612,'#ffffff');brand(g,36,27,.77)
+ txt('MODULE 01     /     TRAINING SIMULATION',493,43,9,1,muted,1.14)
+ txt('Server hardware quick reference',36,93,31,1,ink,-1.13)
+ const light='#f0f5fb',steel='#31455e',dark='#13283f',alloy='#c8d4e4',slot='#657c97'
+ for(let i=0;i<3;i++){
+  let x=36+i*244
+  rect(x,117,231,106,light)
+  txt(['01    Front','02    Rear','03    Interior'][i],x+12,136,10,1,blue,.28)
+  if(i===0){
+   rect(x+12,158,207,38,steel)
+   for(let j=0;j<6;j++)for(let k=0;k<2;k++){
+    const X=x+15+j*32,Y=161+k*17
+    rect(X,Y,30,15,dark);rect(X+2,Y+1,2,13,alloy)
+    for(let r=0;r<4;r++)for(let b=0;b<7;b++)disc(X+7+b*3.18,Y+3+r*3,.71,slot)
+   }
+   disc(x+212,166,3,'',alloy,.8);disc(x+212,187,1.3,'#65e8ac')
+  }else if(i===1){
+   rect(x+12,158,207,38,steel)
+   for(let j=0;j<2;j++){
+    let X=x+15+j*147
+    rect(X,161,54,32,dark);disc(X+14,177,11,'',slot,1.3)
+    for(let k=0;k<3;k++)disc(X+14,177,2+3*k,'',slot,.68)
+    rect(X+30,169,19,16,steel);rect(X+32,171,15,12,'#081927')
+    disc(X+48,165,1.9,j===0?'#65e8ac':'#ffc356')
+   }
+   for(let k=0;k<4;k++){rect(x+78+k*19,167,17,17,alloy);rect(x+80+k*19,169,13,12,dark)}
+  }else{
+   x+=30
+   rect(x+57,126,128,89,steel);rect(x+60,129,122,61,'#246963')
+   for(let k=0;k<7;k++)rect(x+65+k*4,135,2.3,27,k%2?'#113938':'#9ac9a2')
+   for(let k=0;k<7;k++)rect(x+149+k*4,135,2.3,27,k%2?'#113938':'#9ac9a2')
+   rect(x+102,133,38,30,alloy);for(let k=0;k<14;k++)line(x+104+k*2.53,134,x+104+k*2.53,162,slot,.95)
+   for(let k=0;k<6;k++){
+    rect(x+61+k*20,168,19,19,dark);disc(x+70.5+k*20,177.5,7.3,steel,slot,1)
+    disc(x+70.5+k*20,177.5,2,alloy);rect(x+61+k*20,192,19,19,slot);rect(x+61+k*20,208,19,3,alloy)
+   }
+  }
+ }
+ const items=[
+  ['Storage drives','Keep saved files after the server loses power.'],
+  ['Power supplies','Convert incoming power for the server.'],
+  ['Network ports','Connect the server to the network.'],
+  ['System board','Links the CPU, memory and other hardware.'],
+  ['CPU','Runs program instructions.'],
+  ['RAM','Holds working data while programs run.'],
+  ['Cooling fans','Move air across the components.'],
+  ['Heat sink','Draws heat away from the CPU.']
+ ]
+ items.forEach(([name,detail],i)=>{
+  const x=36+371*Math.floor(i/4),y=249+i%4*43
+  txt(name,x,y,13.2,1,ink,-.23);txt(detail,x,y+16,11.6,0,muted)
+ })
+ line(36,410,756,410,rule,.8)
+ txt('Power supply indicators',36,437,15,1,ink,-.25)
+ ;[['#188459','Steady green','Operating with input power.'],['#c0720a','Flashing amber','Flag the unit for review.'],['#778497','Unlit','No input indicated. Cause unknown.']].forEach(([c,k,v],i)=>{
+  disc(40,459+i*22,3.6,c);txt(k,53,463+i*22,11.2,1);txt(v,152,463+i*22,11.2,0,muted)
+ })
+ txt('Cooling alert',407,437,15,1,ink,-.25)
+ txt('A fan reading of 0 RPM means it has stopped.',407,463,11.6,0,muted)
+ txt('Compare all six readings. Record the fan number,',407,481,11.6,0,muted)
+ txt('the reading and the possible effect on airflow.',407,499,11.6,0,muted)
+ rect(36,526,720,61,light)
+ txt('Sample handoff',50,549,12,1,blue)
+ txt('SV-058, Rack B-12. Fan 4 reads 0 RPM. The other five are turning. Airflow may be reduced.',164,549,11.4,0,ink)
+ txt('I flagged Fan 4 and escalated the ticket to a senior technician for review.',164,568,11.4,0,ink)
+ return g
+}
+
+// PDF 1.4. Use standard PDF fonts and vector artwork. Only a name outside the
+// Latin repertoire needs a high-resolution strip rendered with the device fonts.
+function hexUnicode(s){
+ let hex='FEFF'
+ for(let i=0;i<s.length;i++)hex+=s.charCodeAt(i).toString(16).padStart(4,'0')
+ return '<'+hex+'>'
+}
+function nameBitmap(op){
+ const c=document.createElement('canvas'),r=6
+ c.width=500*r;c.height=87*r
+ const a=c.getContext('2d')
+ a.scale(r,r);a.fillStyle='white';a.fillRect(0,0,500,87)
+ a.font='italic '+op.z+'px '+fontCSS[3];a.fillStyle=op.f
+ a.fillText(op.v,12,65,472)
+ const jpg=atob(c.toDataURL('image/jpeg',.995).split(',')[1])
+ return {jpg,w:c.width,h:c.height}
+}
+function pdf(g,title){
+ const rgb=s=>[1,3,5].map(i=>(parseInt(s.slice(i,i+2),16)/255).toFixed(4)).join(' ')
+ const paint=s=>rgb(s)+' rg '
+ const run=(d)=>{
+  let out='',m
+  const r=/([MLCZ])([ 0-9.\-]*)/g
+  while((m=r.exec(d)))out+=m[2].trim()+' '+(m[1]==='Z'?'h':m[1].toLowerCase())+' '
+  return out
+ }
+ const escape=s=>s.replace(/[()\\]/g,c=>'\\'+c)
+ let art='q 1 0 0 -1 0 '+g.h+' cm 1 J 1 j\n',bitmap
+ for(const o of g.ops){
+  if(o.d){
+   if(o.f)art+=paint(o.f)
+   if(o.s)art+=rgb(o.s)+' RG '+fmt(o.z)+' w '
+   art+=run(o.d)+(o.s?(o.f?'B':'S'):'f')+'\n'
+  }else if(o.name&&/[^ -~]/.test(o.v)){
+   bitmap=nameBitmap(o)
+   art+='/Span << /ActualText '+hexUnicode(o.v)+' >> BDC q 500 0 0 -87 '+(o.x-12)+' '+(o.y+22)+' cm /Recipient Do Q EMC\n'
+  }else{
+   const a=o.rot*pi/180,co=Math.cos(a),si=Math.sin(a)
+   art+=paint(o.f)+'BT /F'+o.font+' '+fmt(o.z)+' Tf '+fmt(o.ls)+' Tc '+[co,si,si,-co,o.x,o.y].map(fmt).join(' ')+' Tm ('+escape(o.v)+') Tj ET\n'
+  }
+ }
+ art+='Q\n'
+ const objs=['<< /Type /Catalog /Pages 2 0 R /Lang (en-US) /ViewerPreferences << /DisplayDocTitle true >> >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
+ '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+g.w+' '+g.h+'] /Resources << /Font << /F0 5 0 R /F1 6 0 R /F2 7 0 R /F3 8 0 R >>'+(bitmap?' /XObject << /Recipient 10 0 R >>':'')+' >> /Contents 4 0 R >>',
+ '<< /Length '+art.length+' >>\nstream\n'+art+'endstream']
+ for(const family of ['Helvetica','Helvetica-Bold','Times-Roman','Times-Italic'])objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /'+family+' /Encoding /WinAnsiEncoding >>')
+ objs.push('<< /Title '+hexUnicode(title)+' /Creator (NovaCloud Training) >>')
+ if(bitmap)objs.push('<< /Type /XObject /Subtype /Image /Width '+bitmap.w+' /Height '+bitmap.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bitmap.jpg.length+' >>\nstream\n'+bitmap.jpg+'\nendstream')
+ let out='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n',xref='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'
+ objs.forEach((obj,i)=>{
+  xref+=String(out.length).padStart(10,'0')+' 00000 n \n'
+  out+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'
+ })
+ return out+xref+'trailer\n<< /Root 1 0 R /Info 9 0 R /Size '+(objs.length+1)+' >>\nstartxref\n'+out.length+'\n%%EOF\n'
+}
+function pdfBytes(g,title){
+ const s=pdf(g,title),arr=new Uint8Array(s.length)
+ for(let j=0;j<s.length;j++)arr[j]=s.charCodeAt(j)
+ return arr
+}
+
+const $=sel=>document.querySelector(sel),modal=$('#modal'),input=$('#recipient')
+const practice=false
+let earned=null,modalPage='',issued='',cachedGuide,blobURL='',poll=0,clock=0
+const measure=document.createElement('canvas').getContext('2d')
+function normalized(){
+ return input.value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b\u202a-\u202e\u2066-\u2069\ufeff]/g,'').trim().replace(/\s+/gu,' ')
+}
+function nameSize(s){
+ measure.font='italic 54px '+fontCSS[3]
+ const width=measure.measureText(s).width
+ return Math.min(54,Math.floor(54*462/Math.max(width,1)*10)/10)
+}
+function canUse(s){return /[\p{L}\p{M}]/u.test(s)&&nameSize(s)>=14}
+function getPlayer(){
+ let w=window
+ for(let j=0;j<8;j++)try{
+  if(typeof w.GetPlayer==='function'){
+   const p=w.GetPlayer()
+   if(p&&typeof p.GetVar==='function')return p
+  }
+  if(w.parent===w)break
+  w=w.parent
+ }catch(_){break}
+ return null
+}
+function readGrade(){
+
+ const player=getPlayer()
+ if(!player)return null
+ const read=k=>{try{return player.GetVar(k)}catch(_){return null}}
+ if(read('CourseComplete')!==true||read('AssessmentPassed')!==true)return false
+ const points=read('AssessmentScore'),hardware=read('HardwareScore'),fault=read('FaultScore'),report=read('ReportingScore')
+ if(![40,60].includes(hardware)||fault!==20||report!==20||points!==hardware+fault+report)return false
+ let attempt
+ try{attempt=JSON.parse(read('AssessmentState'))}catch(_){}
+ if(attempt&&attempt.v===2&&attempt.ticket===1052){
+  if(!attempt.submitted||attempt.result?.passed!==true||attempt.result?.total!==points)return false
+ }else attempt=null
+ return {points,hardware,fault,report,attempt}
+}
+function selection(k){
+ return ({drive:'a storage drive',ram:'RAM',power:'the power button',board:'the system board',cpu:'the CPU',slot:'a socket',fan:'a cooling fan',sink:'the heat sink',latch:'a drive latch',rail:'a side rail',ports:'the network ports',psu0:'the left power supply',psu1:'the right power supply'})[k]||'another part'
+}
+function fillScores(r){
+ const a=r.attempt
+ const missed=r.hardware===40&&Array.isArray(a?.parts)?['ram','drive','sink'].findIndex((k,i)=>a.parts[i]!==k):-1
+ const tips=['RAM holds working data while programs run.','Drives keep saved files when the server is off.','The heat sink draws heat from the CPU. The fans move air across its fins.']
+ const text=r.hardware===60?'You identified the RAM, storage drive and heat sink.':missed>=0?'You selected '+selection(a.parts[missed])+'. '+tips[missed]:'Review how RAM, storage drives and the heat sink work.'
+ const which=a&&Number.isInteger(a.flag)&&a.flag>=0&&a.flag<6?'Fan '+(a.flag+1):'the stopped fan'
+ const list=[['Hardware identification',r.hardware+' / 60',text],['Fault recognition','20 / 20','You flagged '+which+' after checking the cooling fans.'],['Inspection reporting','20 / 20','You recorded the stopped fan, identified reduced airflow and escalated the ticket.']]
+ $('#points').textContent=$('#breakTotal').textContent=r.points
+ $('#categories').replaceChildren()
+ for(let [label,points,detail] of list){
+  const item=document.createElement('section')
+  item.className='metric'
+  item.innerHTML='<div><b></b><span></span></div><p></p>'
+  item.querySelector('b').textContent=label;item.querySelector('span').textContent=points;item.querySelector('p').textContent=detail
+  $('#categories').append(item)
+ }
+ const past=a?.previous?.result?.total
+ $('#history').hidden=!Number.isInteger(past)||past<0||past>100
+ if(!$('#history').hidden)$('#history').textContent='Previous attempt · '+past+' / 100'
+}
+function viewDate(){return new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric'}).format(new Date())}
+function pageDoc(){
+ const s=normalized()
+ return certificate(s,issued,practice,nameSize(s))
+}
+function previewName(){
+ const s=normalized(),size=nameSize(s),valid=canUse(s)
+ const t=$('#paper .recipient')
+ t.textContent=s||'Your name'
+ t.setAttribute('font-size',String(size));t.setAttribute('fill',s?ink:'#8699b3')
+ $('#enlarge').setAttribute('aria-label','View full certificate'+(s?' for '+s:''))
+ const error=s&&!valid
+ input.setAttribute('aria-invalid',String(!!error))
+ $('#hint').classList.toggle('error',!!error)
+ $('#hint').textContent=error?(size<14?'Please shorten your name so it fits on one line.':'Please enter your name.'):'Check the spelling before you download.'
+ clearMessage()
+}
+function clearMessage(){
+ $('#message').textContent=''
+ $('#openPdf').hidden=true
+ $('#dialogMsg').hidden=true
+ if(blobURL){const u=blobURL;setTimeout(()=>URL.revokeObjectURL(u),60000);blobURL=''}
+}
+function showDashboard(r){
+ clearTimeout(clock)
+ issued=viewDate()
+ fillScores(r)
+ earned=r
+
+ $('#paper').innerHTML=svg(pageDoc())
+ previewName()
+ $('#loading').hidden=true
+ for(const id of ['#reference','#dashboard','#footer'])$(id).hidden=false
+}
+function lock(connected){
+ earned=null;clearTimeout(clock);clearMessage()
+ if(modal.open)modal.close()
+ for(const id of ['#reference','#dashboard','#footer'])$(id).hidden=true
+ $('#paper').replaceChildren();$('#documentView').replaceChildren();$('#printArea').replaceChildren()
+ $('#loading').hidden=false;$('#check').hidden=false
+ $('#waitTitle').textContent=connected?'Pass the assessment to continue.':'Open this page from your course.'
+ $('#waitText').textContent=connected?'Return to the cooling alert assessment. You need at least 80 points and full credit for fault recognition and reporting.':'Your certificate unlocks when NovaCloud can confirm your assessment results.'
+}
+function loadGrade(){
+ clearTimeout(clock)
+ const grade=readGrade()
+ if(grade){showDashboard(grade);return}
+ if(++poll<(grade===false?5:15))clock=setTimeout(loadGrade,180)
+ else lock(grade===false)
+}
+$('#check').onclick=()=>{poll=0;$('#check').hidden=true;$('#waitTitle').textContent='Checking your results…';loadGrade()}
+function valid(){
+ const current=readGrade()
+ if(!current){lock(current===false);return false}
+ if(modalPage==='reference')return true
+ if(!canUse(normalized())){
+  if(modal.open)modal.close()
+  input.setAttribute('aria-invalid','true');$('#hint').classList.add('error')
+  $('#hint').textContent=nameSize(normalized())<14?'Please shorten your name so it fits on one line.':'Enter your name to create the certificate.'
+  input.focus()
+  return false
+ }
+ const date=viewDate()
+ if(issued!==date){issued=date;$('#paper').innerHTML=svg(pageDoc())}
+ return true
+}
+function dialogView(which){
+ modalPage=which
+ const review=which==='results',ref=which==='reference'
+ $('#modalTitle').textContent=review?'Assessment results':ref?'Hardware quick reference':'Certificate of Completion'
+ modal.classList.toggle('results',review)
+ $('#details').hidden=!review;$('#documentView').hidden=review
+ $('#modalPrint').hidden=review;$('#modalSave').hidden=review;$('#return').hidden=!review;$('#dialogMsg').hidden=true
+ if(!review){
+  const doc=ref?(cachedGuide??=guide()):pageDoc()
+  const el=$('#documentView')
+  el.innerHTML=svg(doc)
+  el.setAttribute('role','img')
+  el.setAttribute('aria-label',doc.ops.filter(o=>o.v&&o.v.length>1).map(o=>o.v).join('. '))
+ }
+ modal.showModal()
+ $('#dismiss').focus({preventScroll:true})
+}
+$('#enlarge').onclick=()=>dialogView('certificate')
+$('#review').onclick=()=>dialogView('results')
+$('#reference').onclick=()=>dialogView('reference')
+$('#dismiss').onclick=$('#return').onclick=()=>modal.close()
+modal.addEventListener('close',()=>{modalPage='';$('#documentView').replaceChildren()})
+modal.addEventListener('click',e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()})
+input.addEventListener('input',previewName)
+function downloadPDF(){
+ if(!valid())return
+ clearMessage()
+ const ref=modalPage==='reference'
+ const title=ref?'NovaCloud | Hardware Quick Reference':'NovaCloud | Certificate of Completion'
+ const name=normalized().replace(/[^\p{L}\p{N}\p{M}]+/gu,'-').replace(/^-|-$/g,'').slice(0,78)
+ const filename=ref?'NovaCloud-Hardware-Quick-Reference.pdf':'NovaCloud-Certificate-'+name+(practice?'-Sample':'')+'.pdf'
+ try{
+  const bytes=pdfBytes(ref?cachedGuide:pageDoc(),title)
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+  blobURL=url
+  const a=document.createElement('a')
+  a.href=url;a.download=filename;a.hidden=true
+  document.body.append(a);a.click();a.remove()
+  $('#message').textContent=ref?'Reference ready.':'Certificate ready.'
+  $('#openPdf').hidden=false;$('#openPdf').href=url
+  if(modal.open){
+   const p=$('#dialogMsg')
+   p.textContent='PDF ready. '
+   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Open PDF'
+   p.append(link);p.hidden=false
+  }
+ }catch(_){
+  const p=modal.open?$('#dialogMsg'):$('#message');p.hidden=false
+  p.textContent='Select Print and choose Save as PDF.'
+ }
+}
+function printDoc(){
+ if(!valid())return
+ const area=$('#printArea')
+ area.innerHTML=svg(modalPage==='reference'?cachedGuide:pageDoc())
+ window.print()
+}
+$('#modalSave').onclick=downloadPDF
+$('#printCert').onclick=$('#modalPrint').onclick=printDoc
+$('#form').onsubmit=e=>{e.preventDefault();downloadPDF()}
+window.addEventListener('afterprint',()=>$('#printArea').replaceChildren())
+loadGrade()
+
+</script></body></html>
